@@ -1,0 +1,16 @@
+inc(x:int) returns r:int { r=x+1; }
+
+sum(a:int[], n:int)
+requires n>=0 and n<=length(a)
+returns s:int
+uses i:int, next:int
+{
+    i=0;
+    s=0;
+    while(i<n) invariant i>=0 and i<=n {
+        next=inc(i);
+        s=s+a[i];
+        i=next;
+    }
+    assert i>=0;
+}
