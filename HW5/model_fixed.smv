@@ -1,0 +1,29 @@
+MODULE main
+VAR
+    state : {s0, s1, s2, s3};
+ASSIGN
+    init(state) := s0;
+    next(state) := case
+        state = s0 : s1;
+        state = s1 : s2;
+        state = s2 : s0;
+        TRUE : s3;
+    esac;
+DEFINE
+    idle := state = s0;
+    req := state = s1;
+    ack := state = s2;
+    error := state = s3;
+
+-- S1: error never occurs.
+LTLSPEC G (!error)
+-- S2: a pending request can only wait or receive an acknowledgement.
+LTLSPEC G (req -> X (req | ack))
+-- S3: after acknowledgement the protocol returns to idle.
+LTLSPEC G (ack -> X idle)
+-- L1: each request eventually receives an acknowledgement.
+LTLSPEC G (req -> F ack)
+-- C1: there exists a path to acknowledgement.
+CTLSPEC EF ack
+-- C2: diagnostic query: does any path reach error?
+CTLSPEC EF error
