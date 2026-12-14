@@ -1,0 +1,30 @@
+model_buggy.smv
+Reachable: {s0, s1, s2}
+EF ack: {s2} -> {s1, s2} -> {s0, s1, s2} (fixed point)
+AF ack: {s2} (fixed point)
+EF error: {s3} (fixed point)
+S1 TRUE
+S2 TRUE
+S3 TRUE
+L1 FALSE
+C1 TRUE
+C2 FALSE
+L1 counterexample: s0 -> s1 -> (s1)^omega
+C1 witness: s0 -> s1 -> s2
+C2: initial state is outside EF error = {s3}
+
+model_fixed.smv
+Reachable: {s0, s1, s2}
+EF ack: {s2} -> {s1, s2} -> {s0, s1, s2} (fixed point)
+AF ack: {s2} -> {s1, s2} -> {s0, s1, s2} (fixed point)
+EF error: {s3} (fixed point)
+S1 TRUE
+S2 TRUE
+S3 TRUE
+L1 TRUE
+C1 TRUE
+C2 FALSE
+C1 witness: s0 -> s1 -> s2
+C2: initial state is outside EF error = {s3}
+
+Regression checks passed.
