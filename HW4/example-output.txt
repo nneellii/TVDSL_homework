@@ -1,0 +1,92 @@
+
+=== inc: IR до ===
+  00 r@2 = undef
+  01 %t3 = mov x@1
+  02 %t4 = + %t3, 1
+  03 r@2 = mov %t4
+  04 ret r@2
+=== IR после ===
+  00 r@2 = undef
+  01 %t3 = mov x@1
+  02 %t4 = + %t3, 1
+  03 r@2 = mov %t4
+  04 ret r@2
+CFG:
+  B0: r@2 = undef; %t3 = mov x@1; %t4 = + %t3, 1; r@2 = mov %t4; ret r@2 -> 
+Граф конфликтов (временные):
+  %t3: ; цвет 0
+  %t4: ; цвет 0
+Метрики до: {'instructions': 5, 'temporaries': 2, 'colors': 1}
+Метрики после: {'instructions': 5, 'temporaries': 2, 'colors': 1}
+
+=== sum: IR до ===
+  00 s@3 = undef
+  01 i@4 = undef
+  02 next@5 = undef
+  03 i@4 = mov 0
+  04 s@3 = mov 0
+  05 label L1
+  06 %t6 = mov i@4
+  07 %t7 = mov n@2
+  08 %t8 = < %t6, %t7
+  09 jz L2 %t8
+  10 %t9 = mov i@4
+  11 %t10 = call inc %t9
+  12 next@5 = mov %t10
+  13 %t11 = mov s@3
+  14 %t12 = mov a@1
+  15 %t13 = mov i@4
+  16 %t14 = index %t12, %t13
+  17 %t15 = + %t11, %t14
+  18 s@3 = mov %t15
+  19 %t16 = mov next@5
+  20 i@4 = mov %t16
+  21 jmp L1
+  22 label L2
+  23 ret s@3
+=== IR после ===
+  00 s@3 = undef
+  01 i@4 = undef
+  02 next@5 = undef
+  03 i@4 = mov 0
+  04 s@3 = mov 0
+  05 label L1
+  06 %t6 = mov i@4
+  07 %t7 = mov n@2
+  08 %t8 = < %t6, %t7
+  09 jz L2 %t8
+  10 %t9 = mov i@4
+  11 %t10 = call inc %t9
+  12 next@5 = mov %t10
+  13 %t11 = mov s@3
+  14 %t12 = mov a@1
+  15 %t13 = mov i@4
+  16 %t14 = index %t12, %t13
+  17 %t15 = + %t11, %t14
+  18 s@3 = mov %t15
+  19 %t16 = mov next@5
+  20 i@4 = mov %t16
+  21 jmp L1
+  22 label L2
+  23 ret s@3
+CFG:
+  B0: s@3 = undef; i@4 = undef; next@5 = undef; i@4 = mov 0; s@3 = mov 0 -> B1
+  B1: label L1; %t6 = mov i@4; %t7 = mov n@2; %t8 = < %t6, %t7; jz L2 %t8 -> B3, B2
+  B2: %t9 = mov i@4; %t10 = call inc %t9; next@5 = mov %t10; %t11 = mov s@3; %t12 = mov a@1; %t13 = mov i@4; %t14 = index %t12, %t13; %t15 = + %t11, %t14; s@3 = mov %t15; %t16 = mov next@5; i@4 = mov %t16; jmp L1 -> B1
+  B3: label L2; ret s@3 -> 
+Граф конфликтов (временные):
+  %t10: ; цвет 0
+  %t11: %t12, %t13, %t14; цвет 0
+  %t12: %t11, %t13; цвет 1
+  %t13: %t11, %t12; цвет 2
+  %t14: %t11; цвет 1
+  %t15: ; цвет 0
+  %t16: ; цвет 0
+  %t6: %t7; цвет 0
+  %t7: %t6; цвет 1
+  %t8: ; цвет 0
+  %t9: ; цвет 0
+Метрики до: {'instructions': 22, 'temporaries': 11, 'colors': 3}
+Метрики после: {'instructions': 22, 'temporaries': 11, 'colors': 3}
+Результат до: 6
+Результат после: 6

@@ -1,0 +1,24 @@
+
+=== f: IR до ===
+  00 r@1 = undef
+  01 x@2 = undef
+  02 %t3 = * 3, 4
+  03 %t4 = + 2, %t3
+  04 x@2 = mov %t4
+  05 %t5 = mov x@2
+  06 %t6 = + %t5, 0
+  07 r@1 = mov %t6
+  08 ret r@1
+=== IR после ===
+  00 r@1 = undef
+  01 x@2 = undef
+  02 x@2 = mov 14
+  03 r@1 = mov 14
+  04 ret 14
+CFG:
+  B0: r@1 = undef; x@2 = undef; x@2 = mov 14; r@1 = mov 14; ret 14 -> 
+Граф конфликтов (временные):
+Метрики до: {'instructions': 9, 'temporaries': 4, 'colors': 1}
+Метрики после: {'instructions': 5, 'temporaries': 0, 'colors': 0}
+Результат до: 14
+Результат после: 14
