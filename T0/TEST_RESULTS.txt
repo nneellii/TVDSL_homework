@@ -1,0 +1,25 @@
+test_arrays (tests.SemanticTests.test_arrays) ... ok
+test_calls (tests.SemanticTests.test_calls) ... ok
+test_contracts_and_conditions (tests.SemanticTests.test_contracts_and_conditions) ... ok
+test_duplicate (tests.SemanticTests.test_duplicate) ... ok
+test_inference_and_ast (tests.SemanticTests.test_inference_and_ast) ... ok
+test_inference_errors (tests.SemanticTests.test_inference_errors) ... ok
+test_position (tests.SemanticTests.test_position) ... ok
+test_scopes (tests.SemanticTests.test_scopes) ... ok
+test_syntax_errors (tests.SemanticTests.test_syntax_errors) ... ok
+test_types (tests.SemanticTests.test_types) ... ok
+test_contract_tuple_invariant (tests_parser_standard.StandardParserTests.test_contract_tuple_invariant) ... ok
+test_formulas (tests_parser_standard.StandardParserTests.test_formulas) ... ok
+test_negative_syntax (tests_parser_standard.StandardParserTests.test_negative_syntax) ... ok
+test_tokens (tests_parser_standard.StandardParserTests.test_tokens) ... ok
+test_uses_and_store (tests_parser_standard.StandardParserTests.test_uses_and_store) ... ok
+test_errors (tests_standard.StandardSemanticTests.test_errors) ... ok
+test_formula_scope (tests_standard.StandardSemanticTests.test_formula_scope) ... ok
+test_types (tests_standard.StandardSemanticTests.test_types) ... ok
+test_desugaring (tests_t0.T0Tests.test_desugaring) ... ok
+test_exact_tokens (tests_t0.T0Tests.test_exact_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.004s
+
+OK

@@ -1,0 +1,397 @@
+{
+  "node": "Program",
+  "line": 1,
+  "col": 1,
+  "functions": [
+    {
+      "node": "Function",
+      "line": 1,
+      "col": 1,
+      "name": "inc",
+      "params": [
+        {
+          "node": "Param",
+          "line": 1,
+          "col": 5,
+          "name": "x",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "node": "Param",
+          "line": 1,
+          "col": 20,
+          "name": "r",
+          "type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "line": 1,
+        "col": 26,
+        "body": [
+          {
+            "node": "Assign",
+            "line": 1,
+            "col": 29,
+            "target": "r",
+            "value": {
+              "node": "BinOp",
+              "line": 1,
+              "col": 31,
+              "op": "+",
+              "left": {
+                "node": "Var",
+                "line": 1,
+                "col": 30,
+                "name": "x",
+                "type": "int"
+              },
+              "right": {
+                "node": "Num",
+                "line": 1,
+                "col": 32,
+                "value": 1,
+                "type": "int"
+              },
+              "type": "int"
+            },
+            "target_type": "int"
+          }
+        ]
+      }
+    },
+    {
+      "node": "Function",
+      "line": 3,
+      "col": 1,
+      "name": "sum",
+      "params": [
+        {
+          "node": "Param",
+          "line": 3,
+          "col": 5,
+          "name": "a",
+          "type": "int[]"
+        },
+        {
+          "node": "Param",
+          "line": 3,
+          "col": 14,
+          "name": "n",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "node": "Param",
+          "line": 5,
+          "col": 9,
+          "name": "s",
+          "type": "int"
+        }
+      ],
+      "requires": {
+        "node": "BinOp",
+        "line": 4,
+        "col": 15,
+        "op": "and",
+        "left": {
+          "node": "BinOp",
+          "line": 4,
+          "col": 11,
+          "op": ">=",
+          "left": {
+            "node": "Var",
+            "line": 4,
+            "col": 10,
+            "name": "n",
+            "type": "int"
+          },
+          "right": {
+            "node": "Num",
+            "line": 4,
+            "col": 13,
+            "value": 0,
+            "type": "int"
+          },
+          "type": "bool"
+        },
+        "right": {
+          "node": "BinOp",
+          "line": 4,
+          "col": 20,
+          "op": "<=",
+          "left": {
+            "node": "Var",
+            "line": 4,
+            "col": 19,
+            "name": "n",
+            "type": "int"
+          },
+          "right": {
+            "node": "Call",
+            "line": 4,
+            "col": 22,
+            "name": "length",
+            "args": [
+              {
+                "node": "Var",
+                "line": 4,
+                "col": 29,
+                "name": "a",
+                "type": "int[]"
+              }
+            ],
+            "type": "int"
+          },
+          "type": "bool"
+        },
+        "type": "bool"
+      },
+      "ensures": null,
+      "body": {
+        "node": "Block",
+        "line": 7,
+        "col": 1,
+        "body": [
+          {
+            "node": "VarDecl",
+            "line": 6,
+            "col": 6,
+            "name": "i",
+            "type": "int",
+            "init": null
+          },
+          {
+            "node": "VarDecl",
+            "line": 6,
+            "col": 13,
+            "name": "next",
+            "type": "int",
+            "init": null
+          },
+          {
+            "node": "Assign",
+            "line": 8,
+            "col": 6,
+            "target": "i",
+            "value": {
+              "node": "Num",
+              "line": 8,
+              "col": 7,
+              "value": 0,
+              "type": "int"
+            },
+            "target_type": "int"
+          },
+          {
+            "node": "Assign",
+            "line": 9,
+            "col": 6,
+            "target": "s",
+            "value": {
+              "node": "Num",
+              "line": 9,
+              "col": 7,
+              "value": 0,
+              "type": "int"
+            },
+            "target_type": "int"
+          },
+          {
+            "node": "While",
+            "line": 10,
+            "col": 5,
+            "cond": {
+              "node": "BinOp",
+              "line": 10,
+              "col": 12,
+              "op": "<",
+              "left": {
+                "node": "Var",
+                "line": 10,
+                "col": 11,
+                "name": "i",
+                "type": "int"
+              },
+              "right": {
+                "node": "Var",
+                "line": 10,
+                "col": 13,
+                "name": "n",
+                "type": "int"
+              },
+              "type": "bool"
+            },
+            "body": {
+              "node": "Block",
+              "line": 10,
+              "col": 40,
+              "body": [
+                {
+                  "node": "Assign",
+                  "line": 11,
+                  "col": 13,
+                  "target": "next",
+                  "value": {
+                    "node": "Call",
+                    "line": 11,
+                    "col": 14,
+                    "name": "inc",
+                    "args": [
+                      {
+                        "node": "Var",
+                        "line": 11,
+                        "col": 18,
+                        "name": "i",
+                        "type": "int"
+                      }
+                    ],
+                    "type": "int"
+                  },
+                  "target_type": "int"
+                },
+                {
+                  "node": "Assign",
+                  "line": 12,
+                  "col": 10,
+                  "target": "s",
+                  "value": {
+                    "node": "BinOp",
+                    "line": 12,
+                    "col": 12,
+                    "op": "+",
+                    "left": {
+                      "node": "Var",
+                      "line": 12,
+                      "col": 11,
+                      "name": "s",
+                      "type": "int"
+                    },
+                    "right": {
+                      "node": "Index",
+                      "line": 12,
+                      "col": 14,
+                      "array": {
+                        "node": "Var",
+                        "line": 12,
+                        "col": 13,
+                        "name": "a",
+                        "type": "int[]"
+                      },
+                      "index": {
+                        "node": "Var",
+                        "line": 12,
+                        "col": 15,
+                        "name": "i",
+                        "type": "int"
+                      },
+                      "type": "int"
+                    },
+                    "type": "int"
+                  },
+                  "target_type": "int"
+                },
+                {
+                  "node": "Assign",
+                  "line": 13,
+                  "col": 10,
+                  "target": "i",
+                  "value": {
+                    "node": "Var",
+                    "line": 13,
+                    "col": 11,
+                    "name": "next",
+                    "type": "int"
+                  },
+                  "target_type": "int"
+                }
+              ]
+            },
+            "invariants": [
+              {
+                "node": "BinOp",
+                "line": 10,
+                "col": 31,
+                "op": "and",
+                "left": {
+                  "node": "BinOp",
+                  "line": 10,
+                  "col": 27,
+                  "op": ">=",
+                  "left": {
+                    "node": "Var",
+                    "line": 10,
+                    "col": 26,
+                    "name": "i",
+                    "type": "int"
+                  },
+                  "right": {
+                    "node": "Num",
+                    "line": 10,
+                    "col": 29,
+                    "value": 0,
+                    "type": "int"
+                  },
+                  "type": "bool"
+                },
+                "right": {
+                  "node": "BinOp",
+                  "line": 10,
+                  "col": 36,
+                  "op": "<=",
+                  "left": {
+                    "node": "Var",
+                    "line": 10,
+                    "col": 35,
+                    "name": "i",
+                    "type": "int"
+                  },
+                  "right": {
+                    "node": "Var",
+                    "line": 10,
+                    "col": 38,
+                    "name": "n",
+                    "type": "int"
+                  },
+                  "type": "bool"
+                },
+                "type": "bool"
+              }
+            ]
+          },
+          {
+            "node": "Assert",
+            "line": 15,
+            "col": 5,
+            "cond": {
+              "node": "BinOp",
+              "line": 15,
+              "col": 13,
+              "op": ">=",
+              "left": {
+                "node": "Var",
+                "line": 15,
+                "col": 12,
+                "name": "i",
+                "type": "int"
+              },
+              "right": {
+                "node": "Num",
+                "line": 15,
+                "col": 15,
+                "value": 0,
+                "type": "int"
+              },
+              "type": "bool"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

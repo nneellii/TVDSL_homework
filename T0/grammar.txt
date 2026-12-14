@@ -1,0 +1,40 @@
+Грамматика Funny (стандартный режим; см. funny.ru.md).
+Program = (Function | Formula)+
+Function = ID '(' Params? ')' ('requires' Predicate)? 'returns' Params
+           ('ensures' Predicate)? ('uses' LocalDefs)? Stmt
+Formula = ID '(' Params? ')' '=>' Predicate
+Params = Param (',' Param)*
+Param = ID ':' Type
+Type = 'int' | 'int' '[' ']'
+LocalDefs = LocalDef (',' LocalDef)*
+LocalDef = ID (':' Type)?
+Stmt = Block | 'if' '(' Expr ')' Stmt ('else' Stmt)?
+     | 'while' '(' Expr ')' ('invariant' Predicate)? Stmt
+     | ('assert' | 'assume') Predicate ';'
+     | ID ('[' Expr ']')? '=' Expr ';'
+     | ID ',' ID (',' ID)* '=' Call ';'
+Block = '{' Stmt* '}'
+Predicate = Expr (в атомах дополнительно разрешены кванторы и ссылки на формулы)
+Expr = Or ('->' Expr)?
+Or = And ('or' And)*
+And = Not ('and' Not)*
+Not = 'not' Not | Compare
+Compare = Add (('==' | '!=' | '<' | '<=' | '>' | '>=') Add)?
+Add = Mul (('+' | '-') Mul)*
+Mul = Unary (('*' | '/') Unary)*
+Unary = '-' Unary | Primary
+Primary = NUM | 'true' | 'false' | ID | ID '[' Expr ']' | Call
+        | '(' Expr ')' | Quantifier
+Call = (ID | 'length') '(' (Expr (',' Expr)*)? ')'
+Quantifier = ('forall' | 'exists') '(' Param '|' Predicate ')'
+
+ID: латинская буква, затем буквы или цифры. NUM: последовательность цифр.
+Ключевые слова зарезервированы. // до конца строки — комментарий.
+Импликация правоассоциативна. else относится к ближайшему if.
+Парсер объединяет арифметические выражения и условия в Expr; их допустимость
+проверяется семантикой HW3 (int/int[] для переменных, bool для условий).
+uses превращается в VarDecl в начале тела; a[i]=v в Assign со значением Store.
+
+Режим --legacy сохраняет прежние расширения HW2: var, bool, вложенные массивы,
+returns со скобками, requires после returns, function, % и &&/||/!.
+Этот режим предназначен для совместимости со старыми тестами, не для JVM.
